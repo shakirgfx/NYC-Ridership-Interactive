@@ -1,0 +1,2828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COVID-19 Effects on NYC and MTA Ridership (2014–2024) — Cinematic Exhibition</title>
+  <!-- Editorial & Display Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-obsidian: #030306;
+      --bg-glass: rgba(11, 11, 18, 0.78);
+      --border-luminous: rgba(255, 255, 255, 0.12);
+      --poster-yellow: #FFD400;
+      --poster-cyan: #00A8E8;
+      --poster-magenta: #C23EB3;
+      --poster-emerald: #00A859;
+      --shock-crimson: #FF3B5C;
+      --text-primary: #FFFFFF;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-variant-numeric: tabular-nums;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    /* =========================================================================
+       CINEMATIC ANAMORPHIC FRAME, SPOTLIGHTS, FILM GRAIN & ATMOSPHERE
+       ========================================================================= */
+    .cinema-letterbox-top,
+    .cinema-letterbox-bottom {
+      position: fixed;
+      left: 0;
+      right: 0;
+      height: 16px;
+      background: #000000;
+      z-index: 45;
+      pointer-events: none;
+    }
+    .cinema-letterbox-top {
+      top: 0;
+      border-bottom: 1px solid rgba(255, 212, 0, 0.14);
+    }
+    .cinema-letterbox-bottom {
+      bottom: 0;
+      border-top: 1px solid rgba(255, 212, 0, 0.14);
+    }
+
+    .cinema-vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        radial-gradient(ellipse 75% 48% at 50% 8%, rgba(255, 212, 0, 0.085) 0%, rgba(194, 62, 179, 0.04) 42%, transparent 72%),
+        radial-gradient(ellipse 65% 50% at 82% 52%, rgba(0, 168, 232, 0.055) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 55% at 15% 84%, rgba(255, 59, 92, 0.065) 0%, transparent 65%),
+        radial-gradient(circle at 50% 50%, transparent 56%, rgba(0, 0, 0, 0.86) 100%);
+    }
+
+    /* Subtle 35mm Film Grain Overlay */
+    .cinema-film-grain {
+      position: fixed;
+      inset: -50%;
+      width: 200%;
+      height: 200%;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      animation: filmGrainShift 1.2s steps(4) infinite;
+    }
+
+    @keyframes filmGrainShift {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-2%, 1%); }
+      50% { transform: translate(1%, -2%); }
+      75% { transform: translate(-1%, -1%); }
+      100% { transform: translate(2%, 1%); }
+    }
+
+    /* Volumetric Dust Motes Canvas */
+    #cinemaDustCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Viral / Cellular Background Motifs (Refined Cinematic Depth) */
+    .viral-ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .viral-orb {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 28%, rgba(255, 59, 92, 0.24), rgba(130, 18, 36, 0.1) 62%, rgba(8, 3, 6, 0) 100%);
+      box-shadow: inset 0 0 36px rgba(255, 59, 92, 0.14);
+      filter: blur(1px);
+      will-change: transform;
+    }
+
+    .virus-cluster {
+      position: absolute;
+      opacity: 0.34;
+      will-change: transform;
+    }
+
+    @keyframes driftSlowA {
+      0%, 100% { transform: translate3d(0px, 0px, 0) rotate(0deg); }
+      50% { transform: translate3d(14px, -18px, 0) rotate(5deg); }
+    }
+
+    @keyframes driftSlowB {
+      0%, 100% { transform: translate3d(0px, 0px, 0) rotate(0deg); }
+      50% { transform: translate3d(-16px, 14px, 0) rotate(-5deg); }
+    }
+
+    .animate-drift-a { animation: driftSlowA 18s ease-in-out infinite; }
+    .animate-drift-b { animation: driftSlowB 22s ease-in-out infinite; }
+
+    /* =========================================================================
+       LAYOUT & GLASSMORPHIC EXHIBITION CARDS (ZERO EXTERNAL CSS REQUIRED)
+       ========================================================================= */
+    .exhibition-shell {
+      position: relative;
+      z-index: 10;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .cinema-card {
+      position: relative;
+      background: linear-gradient(165deg, rgba(16, 16, 26, 0.86) 0%, rgba(7, 7, 13, 0.94) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 20px;
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.88),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+    }
+
+    .cinema-card:hover {
+      border-color: rgba(255, 255, 255, 0.2);
+      box-shadow:
+        0 32px 80px rgba(0, 0, 0, 0.92),
+        0 0 32px rgba(255, 212, 0, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .cinema-hairline {
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 212, 0, 0.35), rgba(255, 255, 255, 0.28), rgba(0, 168, 232, 0.35), transparent);
+      margin: 36px 0;
+    }
+
+    /* Staggered Cinema Entrance Animation */
+    @keyframes cinemaReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.992);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .reveal-stage {
+      opacity: 0;
+      animation: cinemaReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.08s; }
+    .delay-2 { animation-delay: 0.18s; }
+    .delay-3 { animation-delay: 0.28s; }
+    .delay-4 { animation-delay: 0.38s; }
+    .delay-5 { animation-delay: 0.48s; }
+
+    /* Top Utility Bar */
+    .utility-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+    }
+
+    .utility-left, .utility-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #FFD400;
+      box-shadow: 0 0 12px rgba(255, 212, 0, 0.85);
+    }
+
+    .eyebrow-tag {
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-size: 11px;
+      color: #CBD5E1;
+    }
+
+    .audio-badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      border: 1px solid rgba(255, 212, 0, 0.4);
+      background: rgba(255, 212, 0, 0.12);
+      color: #FFD400;
+      transition: all 0.25s ease;
+    }
+
+    .audio-badge.is-active {
+      border-color: rgba(0, 168, 89, 0.55);
+      background: rgba(0, 168, 89, 0.16);
+      color: #4CE09B;
+    }
+
+    .audio-badge.is-muted {
+      border-color: rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.05);
+      color: #94A3B8;
+    }
+
+    /* Buttons */
+    .btn-cinema {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      color: #E2E8F0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-cinema:hover {
+      border-color: rgba(255, 212, 0, 0.55);
+      color: #FFD400;
+      background: rgba(255, 212, 0, 0.08);
+    }
+
+    .btn-cinema-gold {
+      border-color: rgba(255, 212, 0, 0.55);
+      background: rgba(255, 212, 0, 0.14);
+      color: #FFD400;
+      font-weight: 700;
+    }
+
+    .btn-cinema-gold:hover {
+      background: rgba(255, 212, 0, 0.24);
+      box-shadow: 0 0 18px rgba(255, 212, 0, 0.22);
+    }
+
+    .btn-cinema-cyan {
+      border-color: rgba(0, 168, 232, 0.5);
+      background: rgba(0, 168, 232, 0.14);
+      color: #38BDF8;
+      font-weight: 600;
+    }
+
+    .btn-cinema-cyan:hover {
+      background: rgba(0, 168, 232, 0.24);
+      color: #FFFFFF;
+    }
+
+    /* Hero Anamorphic Title Block */
+    .hero-header {
+      margin-bottom: 32px;
+      position: relative;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #FFD400;
+      margin-bottom: 14px;
+    }
+
+    .hero-kicker::before {
+      content: "";
+      display: inline-block;
+      width: 28px;
+      height: 1px;
+      background: #FFD400;
+    }
+
+    .poster-display-title {
+      font-family: 'Anton', 'Space Grotesk', sans-serif;
+      font-size: clamp(2.6rem, 6.2vw, 4.9rem);
+      letter-spacing: 0.025em;
+      line-height: 0.96;
+      text-transform: uppercase;
+      margin: 0;
+      text-shadow: 0 10px 36px rgba(0, 0, 0, 0.9);
+    }
+
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(1.25rem, 2.5vw, 1.78rem);
+      color: rgba(255, 255, 255, 0.92);
+      margin: 14px 0 0;
+      max-width: 820px;
+      letter-spacing: 0.01em;
+    }
+
+    /* Callout Banner 1 */
+    .erosion-banner {
+      padding: 22px 28px;
+      margin-bottom: 32px;
+      border-left: 4px solid #00A859;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .erosion-stat-box {
+      flex-shrink: 0;
+    }
+
+    .erosion-number {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(2.3rem, 4vw, 3.2rem);
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #00A859;
+    }
+
+    .erosion-number span.gold {
+      color: #FFD400;
+      text-shadow: 0 0 24px rgba(255, 212, 0, 0.25);
+    }
+
+    .erosion-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #E2E8F0;
+      margin-top: 6px;
+    }
+
+    .erosion-divider {
+      width: 1px;
+      height: 52px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .erosion-copy {
+      flex: 1 1 320px;
+      margin: 0;
+      font-size: 15px;
+      color: #CBD5E1;
+      line-height: 1.65;
+    }
+
+    /* Timeline Scrubber Card */
+    .timeline-card {
+      padding: 22px 26px;
+      margin-bottom: 32px;
+    }
+
+    .timeline-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .timeline-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .timeline-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+    }
+
+    input[type="range"].poster-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(0, 168, 89, 0.35) 0%, rgba(255, 59, 92, 0.5) 55%, rgba(194, 62, 179, 0.55) 100%);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].poster-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #FFD400;
+      border: 3px solid #050508;
+      box-shadow: 0 0 18px rgba(255, 212, 0, 0.85);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"].poster-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.16);
+    }
+
+    input[type="range"].volume-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 64px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      outline: none;
+    }
+
+    input[type="range"].volume-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #FFD400;
+      cursor: pointer;
+    }
+
+    .year-pills-grid {
+      display: grid;
+      grid-template-columns: repeat(11, minmax(0, 1fr));
+      gap: 5px;
+      margin-top: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+    }
+
+    .year-pill-btn {
+      padding: 6px 2px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.03);
+      color: #CBD5E1;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .year-pill-btn:hover {
+      background: rgba(255, 255, 255, 0.11);
+      color: #FFFFFF;
+    }
+
+    .year-pill-btn.active {
+      background: #FFD400;
+      color: #040406;
+      border-color: #FFD400;
+      font-weight: 700;
+      box-shadow: 0 0 16px rgba(255, 212, 0, 0.45);
+    }
+
+    .year-pill-btn.shock-year:not(.active) {
+      border-color: rgba(255, 59, 92, 0.45);
+      color: #FF7A90;
+    }
+
+    /* Section Header Layout */
+    .section-card {
+      padding: 26px 28px;
+      margin-bottom: 32px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .section-eyebrow {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: #FFD400;
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    /* Mode Switcher Group */
+    .mode-pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      background: rgba(0, 0, 0, 0.55);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .sculpture-mode-btn {
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: #CBD5E1;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .sculpture-mode-btn:hover {
+      color: #FFFFFF;
+    }
+
+    .sculpture-mode-btn.active {
+      background: #FFD400;
+      color: #040406;
+      font-weight: 700;
+      box-shadow: 0 0 14px rgba(255, 212, 0, 0.35);
+    }
+
+    /* Sculpture + Telemetry Split Grid */
+    .sculpture-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .sculpture-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    #d3-vinyl-sculpture-container {
+      width: 100%;
+      max-width: 500px;
+      min-height: 320px;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .sculpture-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: #94A3B8;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Telemetry Placard */
+    .telemetry-placard {
+      background: rgba(5, 5, 10, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .placard-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      margin-bottom: 8px;
+    }
+
+    .placard-year-badge {
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: rgba(255, 212, 0, 0.15);
+      border: 1px solid rgba(255, 212, 0, 0.45);
+      color: #FFD400;
+      font-weight: 700;
+    }
+
+    .placard-headline {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .placard-narrative {
+      margin: 8px 0 0;
+      font-size: 13.5px;
+      color: #CBD5E1;
+      line-height: 1.6;
+    }
+
+    .placard-metrics {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+    }
+
+    .metric-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .proportion-bar-labels {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      margin-bottom: 7px;
+    }
+
+    .proportion-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Bar Chart Footer Legend */
+    .bar-legend-footer {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .series-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .series-toggle-btn.is-dimmed {
+      opacity: 0.4;
+    }
+
+    /* Bottom Split: 74.4% Callout & Pie Chart */
+    .share-split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+      margin-bottom: 36px;
+    }
+
+    .share-callout-card {
+      padding: 30px;
+      border-left: 4px solid #C23EB3;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .share-big-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .share-arrow {
+      font-family: 'Anton', sans-serif;
+      font-size: 3rem;
+      color: #C23EB3;
+      line-height: 1;
+    }
+
+    .share-pct-hero {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(3.2rem, 5vw, 4.4rem);
+      color: #FFD400;
+      line-height: 1;
+      text-shadow: 0 0 28px rgba(255, 212, 0, 0.25);
+    }
+
+    .share-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .share-chip-btn {
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.04);
+      color: #CBD5E1;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .share-chip-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+    }
+
+    .share-chip-btn.active {
+      background: #C23EB3;
+      border-color: #C23EB3;
+      color: #FFFFFF;
+      font-weight: 700;
+      box-shadow: 0 0 14px rgba(194, 62, 179, 0.45);
+    }
+
+    .pie-card {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    #d3-share-pie-container {
+      width: 100%;
+      max-width: 320px;
+      min-height: 270px;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pie-stats-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+    }
+
+    .pie-stat-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 10px;
+    }
+
+    /* Footer */
+    .cinema-footer {
+      padding: 22px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #CBD5E1;
+    }
+
+    /* Floating Hover Tooltip */
+    #d3FloatingTooltip {
+      position: fixed;
+      z-index: 70;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      background: rgba(8, 8, 14, 0.96);
+      border: 1px solid rgba(255, 212, 0, 0.42);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #FFFFFF;
+      max-width: 270px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.9);
+      backdrop-filter: blur(12px);
+    }
+
+    /* Audio EQ Meter */
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.32); }
+      50% { transform: scaleY(1); }
+    }
+
+    .eq-meter {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 13px;
+    }
+
+    .eq-bar {
+      width: 3px;
+      height: 13px;
+      border-radius: 2px;
+      background: #00A8E8;
+      transform-origin: bottom;
+      transform: scaleY(0.28);
+      opacity: 0.45;
+      transition: opacity 0.2s ease, background-color 0.2s ease;
+    }
+
+    .eq-active .eq-bar {
+      opacity: 1;
+      background: #FFD400;
+      animation: eqBounce 0.75s ease-in-out infinite;
+    }
+    .eq-active .eq-bar:nth-child(2) { animation-delay: 0.15s; background: #00A8E8; }
+    .eq-active .eq-bar:nth-child(3) { animation-delay: 0.30s; background: #C23EB3; }
+    .eq-active .eq-bar:nth-child(4) { animation-delay: 0.10s; background: #00A859; }
+
+    /* JSON Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(0, 0, 0, 0.84);
+      backdrop-filter: blur(12px);
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 760px;
+      max-height: 84vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 16px 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-pre {
+      margin: 0;
+      padding: 20px 22px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #E2E8F0;
+      overflow: auto;
+      line-height: 1.6;
+      user-select: all;
+    }
+
+    @media (max-width: 960px) {
+      .sculpture-grid,
+      .share-split-grid {
+        grid-template-columns: 1fr;
+      }
+      .erosion-divider {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .year-pills-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+      .exhibition-shell {
+        padding: 28px 14px 64px;
+      }
+      .section-card, .timeline-card, .share-callout-card, .pie-card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CINEMATIC ANAMORPHIC LETTERBOX BARS, SPOTLIGHT VIGNETTE, 35MM GRAIN & VOLUMETRIC DUST -->
+  <div class="cinema-letterbox-top" aria-hidden="true"></div>
+  <div class="cinema-letterbox-bottom" aria-hidden="true"></div>
+  <div class="cinema-vignette" aria-hidden="true"></div>
+  <div class="cinema-film-grain" aria-hidden="true"></div>
+  <canvas id="cinemaDustCanvas" aria-hidden="true"></canvas>
+
+  <!-- BACKGROUND VIRAL / CELLULAR MOTIFS -->
+  <div class="viral-ambient-layer" aria-hidden="true">
+    <div class="viral-orb animate-drift-a" style="width: 210px; height: 210px; top: -48px; right: -34px;"></div>
+    <div class="viral-orb animate-drift-b" style="width: 118px; height: 118px; top: 56px; left: -28px; opacity: 0.72;"></div>
+    <div class="viral-orb animate-drift-a" style="width: 132px; height: 132px; top: 48%; left: -40px; animation-delay: -5s;"></div>
+    <div class="viral-orb animate-drift-b" style="width: 220px; height: 220px; bottom: 6%; left: -62px; animation-delay: -3s;"></div>
+    <div class="viral-orb animate-drift-a" style="width: 175px; height: 175px; bottom: -38px; right: -28px; animation-delay: -8s;"></div>
+
+    <!-- Top Viral Cluster -->
+    <svg class="virus-cluster animate-drift-b" style="width: 140px; height: 115px; top: 14px; left: 46%;" viewBox="0 0 140 120">
+      <g fill="#7A1818" stroke="#FF3B5C" stroke-width="1">
+        <g transform="translate(88, 36)">
+          <line x1="0" y1="-21" x2="0" y2="-29" stroke="#FF3B5C" stroke-width="1.6" />
+          <circle cx="0" cy="-31" r="2.8" />
+          <line x1="0" y1="21" x2="0" y2="29" stroke="#FF3B5C" stroke-width="1.6" />
+          <circle cx="0" cy="31" r="2.8" />
+          <line x1="-21" y1="0" x2="-29" y2="0" stroke="#FF3B5C" stroke-width="1.6" />
+          <circle cx="-31" cy="0" r="2.8" />
+          <line x1="21" y1="0" x2="29" y2="0" stroke="#FF3B5C" stroke-width="1.6" />
+          <circle cx="31" cy="0" r="2.8" />
+          <line x1="-15" y1="-15" x2="-21" y2="-21" stroke="#FF3B5C" stroke-width="1.5" />
+          <circle cx="-22" cy="-22" r="2.4" />
+          <line x1="15" y1="-15" x2="21" y2="-21" stroke="#FF3B5C" stroke-width="1.5" />
+          <circle cx="22" cy="-22" r="2.4" />
+          <line x1="-15" y1="15" x2="-21" y2="21" stroke="#FF3B5C" stroke-width="1.5" />
+          <circle cx="-22" cy="22" r="2.4" />
+          <line x1="15" y1="15" x2="21" y2="21" stroke="#FF3B5C" stroke-width="1.5" />
+          <circle cx="22" cy="22" r="2.4" />
+          <circle cx="0" cy="0" r="21" fill-opacity="0.72" />
+        </g>
+        <g transform="translate(42, 66) scale(0.62)">
+          <line x1="0" y1="-21" x2="0" y2="-29" stroke="#FF3B5C" stroke-width="1.8" />
+          <circle cx="0" cy="-31" r="3" />
+          <line x1="0" y1="21" x2="0" y2="29" stroke="#FF3B5C" stroke-width="1.8" />
+          <circle cx="0" cy="31" r="3" />
+          <line x1="-21" y1="0" x2="-29" y2="0" stroke="#FF3B5C" stroke-width="1.8" />
+          <circle cx="-31" cy="0" r="3" />
+          <line x1="21" y1="0" x2="29" y2="0" stroke="#FF3B5C" stroke-width="1.8" />
+          <circle cx="31" cy="0" r="3" />
+          <circle cx="0" cy="0" r="21" fill-opacity="0.7" />
+        </g>
+      </g>
+    </svg>
+
+    <!-- Right Mid Viral Cluster -->
+    <svg class="virus-cluster animate-drift-a" style="width: 150px; height: 125px; top: 32%; right: 1.4%; animation-delay: -4s;" viewBox="0 0 150 120">
+      <g fill="#7A1818" stroke="#FF3B5C" stroke-width="1">
+        <g transform="translate(96, 56)">
+          <line x1="0" y1="-23" x2="0" y2="-31" stroke="#FF3B5C" stroke-width="1.6" />
+          <circle cx="0" cy="-33" r="3" />
+          <line x1="0" y1="23" x2="0" y2="31" stroke="#FF3B5C" stroke-width="1.6" />
+          <circle cx="0" cy="33" r="3" />
+          <line x1="-23" y1="0" x2="-31" y2="0" stroke="#FF3B5C" stroke-width="1.6" />
+          <circle cx="-33" cy="0" r="3" />
+          <line x1="23" y1="0" x2="31" y2="0" stroke="#FF3B5C" stroke-width="1.6" />
+          <circle cx="33" cy="0" r="3" />
+          <line x1="-16" y1="-16" x2="-22" y2="-22" stroke="#FF3B5C" stroke-width="1.5" />
+          <circle cx="-24" cy="-24" r="2.5" />
+          <line x1="16" y1="16" x2="22" y2="22" stroke="#FF3B5C" stroke-width="1.5" />
+          <circle cx="24" cy="24" r="2.5" />
+          <circle cx="0" cy="0" r="22" fill-opacity="0.72" />
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <!-- FLOATING HOVER TOOLTIP -->
+  <div id="d3FloatingTooltip"></div>
+
+  <!-- MAIN EXHIBITION CONTAINER -->
+  <div class="exhibition-shell">
+
+    <!-- TOP UTILITY & CHIMES SFX BAR -->
+    <div class="utility-bar reveal-stage">
+      <div class="utility-left">
+        <span class="status-dot"></span>
+        <span class="eyebrow-tag">NYC Transit Data-Art Exhibition · 2014–2024</span>
+        <span id="audioStatusBadge" class="audio-badge">
+          Chimes Ready (Click any year)
+        </span>
+      </div>
+
+      <div class="utility-right">
+        <!-- Chimes SFX Toggle (Clean year-transition chimes & hover micro-ticks only) -->
+        <button id="sfxToggleBtn" type="button" class="btn-cinema btn-cinema-gold">
+          <span id="soundEqMeter" class="eq-meter" aria-hidden="true">
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+          </span>
+          <span>Chimes SFX: <strong id="sfxStateText">ON</strong></span>
+        </button>
+
+        <!-- Test Chime Button -->
+        <button id="testChimeBtn" type="button" class="btn-cinema">
+          ♪ Test Chime
+        </button>
+
+        <!-- Master Volume -->
+        <label class="btn-cinema" style="padding: 6px 10px; cursor: default;">
+          <span style="color: #94A3B8; font-size: 11px;">Vol</span>
+          <input id="masterVolumeSlider" type="range" min="0" max="100" value="72" class="volume-slider" aria-label="Chime Volume" />
+        </label>
+
+        <!-- Trendline Wave Overlay -->
+        <button id="toggleArtOverlayBtn" type="button" class="btn-cinema">
+          <span id="artOverlayDot" class="dot-swatch" style="width: 8px; height: 8px; background: #64748B;"></span>
+          <span>Wave: <strong id="artOverlayState">OFF</strong></span>
+        </button>
+
+        <!-- JSON API Modal Trigger -->
+        <button id="openJsonModalBtn" type="button" class="btn-cinema btn-cinema-cyan">
+          { } JSON API
+        </button>
+      </div>
+    </div>
+
+    <!-- HERO CINEMATIC POSTER HEADER -->
+    <header class="hero-header reveal-stage delay-1">
+      <div class="hero-kicker">Metropolitan Transportation Authority · Longitudinal Data Sculpture</div>
+      <h1 class="poster-display-title">
+        <span style="color: #FFD400;">COVID-19</span>
+        <span style="color: #FFFFFF;"> Effects on</span><br />
+        <span style="color: #FFFFFF;">NYC and </span>
+        <span style="color: #00A8E8;">MTA</span>
+        <span style="color: #FFFFFF;"> Ridership</span>
+      </h1>
+      <p class="hero-subtitle">
+        An Analytical Comparison of MTA Transit Ridership between Pre-Pandemic and Pandemic (2014 – 2024)
+      </p>
+    </header>
+
+    <div class="cinema-hairline"></div>
+
+    <!-- CALLOUT BANNER 1: -14.5% BUS EROSION -->
+    <section class="cinema-card erosion-banner reveal-stage delay-2">
+      <div class="erosion-stat-box">
+        <div class="erosion-number">
+          <span>↓</span>
+          <span class="gold">14.5%</span>
+        </div>
+        <div class="erosion-label">Bus Erosion (2014–2019)</div>
+      </div>
+      <div class="erosion-divider"></div>
+      <p class="erosion-copy">
+        <strong style="color: #FFFFFF;">Bus ridership lost over 115 Million annual passengers</strong> between 2014 and 2019 before COVID-19 began—dropping from <span style="font-family: 'JetBrains Mono', monospace; color: #4CE09B;">792,632,407</span> in 2014 to <span style="font-family: 'JetBrains Mono', monospace; color: #4CE09B;">677,588,084</span> in 2019 (<span style="font-family: 'JetBrains Mono', monospace; color: #FFD400;">-115,044,323</span> trips).
+      </p>
+    </section>
+
+    <!-- INTERACTIVE TIMELINE SCRUBBER & SELECTED YEAR INSPECTOR -->
+    <section class="cinema-card timeline-card reveal-stage delay-2">
+      <div class="timeline-top">
+        <div class="timeline-controls">
+          <button id="prevYearBtn" type="button" class="btn-cinema" title="Previous Year">◀ Prev</button>
+          <button id="nextYearBtn" type="button" class="btn-cinema" title="Next Year">Next ▶</button>
+          <button id="tourToggleBtn" type="button" class="btn-cinema btn-cinema-gold">▶ Auto-Play Tour</button>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #94A3B8; margin-left: 6px;">
+            Active Year: <strong id="activeYearBadge" style="color: #FFD400; font-size: 14px;">2024</strong>
+            <span id="activePeriodBadge" style="margin-left: 8px; padding: 2px 9px; border-radius: 6px; background: rgba(194, 62, 179, 0.2); color: #F28AE8; border: 1px solid rgba(194, 62, 179, 0.45); font-size: 11px;">
+              Pandemic / Recovery (2020–2024)
+            </span>
+          </span>
+        </div>
+
+        <div class="timeline-metrics">
+          <span>Subway: <strong id="activeSubwayVal" style="color: #F28AE8;">987,817,793</strong></span>
+          <span>Bus: <strong id="activeBusVal" style="color: #4CE09B;">339,204,778</strong></span>
+          <span>Subway Share: <strong id="activeShareVal" style="color: #FFD400;">74.4%</strong></span>
+        </div>
+      </div>
+
+      <input id="yearScrubber" type="range" min="0" max="10" value="10" step="1" class="poster-slider" aria-label="Scrub through years 2014 to 2024" />
+
+      <div id="yearPillButtons" class="year-pills-grid">
+        <!-- Populated synchronously by JS -->
+      </div>
+    </section>
+
+    <!-- CONCEPT 1: "THE PULSE OF THE UNDERGROUND" — KINETIC RADIAL VINYL-GROOVE SCULPTURE -->
+    <section id="vinylSculptureSection" class="cinema-card section-card reveal-stage delay-3">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Act I · Kinetic Radial Vinyl-Groove Sculpture</span>
+          <h2 class="section-title">The Pulse of the Underground (2014 Core → 2024 Outer Rim)</h2>
+        </div>
+
+        <div class="mode-pill-group">
+          <button type="button" data-sculpture-mode="volume" class="sculpture-mode-btn active">
+            Total Volume &amp; Flow
+          </button>
+          <button type="button" data-sculpture-mode="baseline2019" class="sculpture-mode-btn">
+            % of 2019 Baseline
+          </button>
+          <button type="button" data-sculpture-mode="share" class="sculpture-mode-btn">
+            Modal Share Split
+          </button>
+        </div>
+      </div>
+
+      <div class="sculpture-grid">
+        <!-- Left: Concentric Vinyl Groove SVG + Orbiting Transit Pulses -->
+        <div class="sculpture-stage">
+          <div id="d3-vinyl-sculpture-container"></div>
+          <div class="sculpture-legend">
+            <span class="legend-item"><span class="dot-swatch" style="background: #C23EB3;"></span>Subway Groove</span>
+            <span class="legend-item"><span class="dot-swatch" style="background: #00A859;"></span>Bus Groove</span>
+            <span class="legend-item"><span class="dot-swatch" style="background: #FF3B5C;"></span>2020 Shockwave (-78.2%)</span>
+            <span id="sculptureModeHint" style="color: #FFD400;">Arc sweep scales to annual ridership</span>
+          </div>
+        </div>
+
+        <!-- Right: Live Museum Telemetry Placard -->
+        <div class="telemetry-placard">
+          <div>
+            <div class="placard-top-row">
+              <span style="text-transform: uppercase; letter-spacing: 0.16em; color: #38BDF8;">Curatorial Telemetry</span>
+              <span id="placardYearTag" class="placard-year-badge">2024</span>
+            </div>
+            <h3 id="placardHeadline" class="placard-headline">2024 Record Subway Dominance</h3>
+            <p id="placardNarrative" class="placard-narrative">
+              Subways hit their highest percentage share of total MTA transit volume in modern NYC history in 2024.
+            </p>
+          </div>
+
+          <div class="placard-metrics">
+            <div class="metric-row">
+              <span style="color: #94A3B8;">Combined Annual Riders</span>
+              <strong id="placardTotal" style="color: #FFFFFF; font-size: 14px;">1,327,022,571</strong>
+            </div>
+            <div class="metric-row">
+              <span style="color: #F28AE8;">Subway Ridership</span>
+              <strong id="placardSubway" style="color: #FFFFFF;">987,817,793</strong>
+            </div>
+            <div class="metric-row">
+              <span style="color: #4CE09B;">Bus Ridership</span>
+              <strong id="placardBus" style="color: #FFFFFF;">339,204,778</strong>
+            </div>
+            <div class="metric-row">
+              <span style="color: #94A3B8;">vs. 2019 Baseline (2.375B)</span>
+              <strong id="placardVs2019" style="color: #FFD400;">55.9%</strong>
+            </div>
+          </div>
+
+          <div>
+            <div class="proportion-bar-labels">
+              <span style="color: #F28AE8;">Subway <strong id="placardSubPct">74.4%</strong></span>
+              <span style="color: #4CE09B;">Bus <strong id="placardBusPct">25.6%</strong></span>
+            </div>
+            <div class="proportion-track">
+              <div id="placardSubBar" style="height: 100%; background: #C23EB3; width: 74.4%; transition: width 0.35s ease;"></div>
+              <div id="placardBusBar" style="height: 100%; background: #00A859; width: 25.6%; transition: width 0.35s ease;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT II: DUAL-PERIOD BAR CHART (2014–2019 vs. 2020–2024) -->
+    <section class="cinema-card section-card reveal-stage delay-4">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow" style="color: #38BDF8;">Act II · Dual-Period Architectural Comparison</span>
+          <h2 class="section-title">Pre-Pandemic (2014–2019) vs. Pandemic / Recovery (2020–2024)</h2>
+        </div>
+
+        <div>
+          <button id="unifyScaleBtn" type="button" class="btn-cinema">
+            Axis Mode: <strong id="axisModeLabel" style="color: #FFD400;">Poster Dual Scale (2000M / 1200M)</strong>
+          </button>
+        </div>
+      </div>
+
+      <div id="d3-dual-bars-container" style="width: 100%; min-height: 340px; overflow-x: auto;"></div>
+
+      <div class="bar-legend-footer">
+        <button id="legendBusToggle" type="button" class="series-toggle-btn" style="background: rgba(0, 168, 89, 0.14); border: 1px solid rgba(0, 168, 89, 0.45);">
+          <span style="width: 14px; height: 14px; border-radius: 3px; background: #00A859; display: inline-block;"></span>
+          <span>Bus Riders</span>
+        </button>
+        <button id="legendSubwayToggle" type="button" class="series-toggle-btn" style="background: rgba(194, 62, 179, 0.14); border: 1px solid rgba(194, 62, 179, 0.45);">
+          <span style="width: 14px; height: 14px; border-radius: 3px; background: #C23EB3; display: inline-block;"></span>
+          <span>Subway Riders</span>
+        </button>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #94A3B8;">
+          Hover or click any bar to inspect &amp; trigger year chime
+        </span>
+      </div>
+    </section>
+
+    <div class="cinema-hairline"></div>
+
+    <!-- ACT III: 74.4% SUBWAY SHARE CALLOUT + INTERACTIVE PIE / DONUT CHART -->
+    <section class="share-split-grid reveal-stage delay-5">
+      <!-- Left: Callout -->
+      <div class="cinema-card share-callout-card">
+        <div>
+          <span class="section-eyebrow" style="color: #F28AE8;">Act III · Modal Dominance</span>
+          <div class="share-big-row">
+            <span class="share-arrow">↑</span>
+            <span id="calloutSharePct" class="share-pct-hero">74.4%</span>
+          </div>
+          <h3 id="calloutShareTitle" style="font-size: 1.45rem; font-weight: 700; color: #FFFFFF; margin: 12px 0 0;">
+            Subway Share <span style="font-size: 13px; font-family: 'JetBrains Mono', monospace; font-weight: 400; color: #FFD400;">(2024 All-Time High)</span>
+          </h3>
+          <p id="calloutShareDesc" style="font-size: 14.5px; color: #CBD5E1; line-height: 1.65; margin: 12px 0 0;">
+            Subways hit their highest percentage share of total MTA transit volume in modern NYC history in 2024.
+          </p>
+        </div>
+
+        <div style="margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+          <div style="display: flex; align-items: center; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #94A3B8;">
+            <span>Inspect Share by Year (2014–2024):</span>
+            <button id="reset2024ShareBtn" type="button" style="background: none; border: none; color: #FFD400; font-family: inherit; font-size: inherit; cursor: pointer; text-decoration: underline;">
+              Reset to 2024 (74.4%)
+            </button>
+          </div>
+          <div id="shareYearChips" class="share-chips-wrap">
+            <!-- Populated synchronously by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Pie / Donut Chart -->
+      <div class="cinema-card pie-card">
+        <div style="width: 100%; display: flex; align-items: center; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 12px; margin-bottom: 10px;">
+          <span id="pieChartYearLabel" style="color: #FFFFFF; font-weight: 600;">2024 MODAL SHARE (ALL-TIME HIGH)</span>
+          <button id="donutToggleBtn" type="button" class="btn-cinema" style="padding: 5px 10px; font-size: 11.5px;">
+            Style: <span id="donutStyleText" style="color: #38BDF8;">Pie Chart</span>
+          </button>
+        </div>
+
+        <div id="d3-share-pie-container"></div>
+
+        <div class="pie-stats-grid">
+          <div class="pie-stat-pill" style="background: rgba(194, 62, 179, 0.12); border: 1px solid rgba(194, 62, 179, 0.35);">
+            <span class="legend-item" style="color: #FFFFFF;">
+              <span class="dot-swatch" style="background: #C23EB3;"></span> Subway
+            </span>
+            <strong id="pieSubwayStat" style="color: #F28AE8;">74.4%</strong>
+          </div>
+          <div class="pie-stat-pill" style="background: rgba(0, 168, 89, 0.12); border: 1px solid rgba(0, 168, 89, 0.35);">
+            <span class="legend-item" style="color: #FFFFFF;">
+              <span class="dot-swatch" style="background: #00A859;"></span> Bus
+            </span>
+            <strong id="pieBusStat" style="color: #4CE09B;">25.6%</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOURCE CITATIONS & JSON API FOOTER -->
+    <footer class="cinema-card cinema-footer reveal-stage delay-5">
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <div style="color: #FFFFFF; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;">Source Citations &amp; Open Dataset</div>
+        <div style="color: #94A3B8;">
+          • Metropolitan Transportation Authority (MTA) Annual Subway &amp; Bus Ridership (2014–2024) · NYS Open Data (<span style="color: #38BDF8;">data.ny.gov</span>)
+        </div>
+        <div style="color: #94A3B8;">
+          • NYC Health / COVID-19 Surveillance &amp; Public Transit Analytical Comparison (2014–2024)
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+        <button id="footerCopyJsonBtn" type="button" class="btn-cinema">Copy JSON Data</button>
+        <button id="footerDownloadJsonBtn" type="button" class="btn-cinema btn-cinema-gold">Download .JSON</button>
+        <button id="footerOpenModalBtn" type="button" class="btn-cinema">Inspect API Payload</button>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- JSON API / DATASET MODAL -->
+  <div id="jsonApiModal" class="modal-backdrop">
+    <div class="cinema-card modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="section-eyebrow" style="margin-bottom: 2px;">MTA Ridership API Payload</span>
+          <h3 style="margin: 0; font-size: 16px; font-weight: 700; color: #FFFFFF;">2014–2024 Subway &amp; Bus Ridership JSON</h3>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <button id="modalCopyBtn" type="button" class="btn-cinema btn-cinema-cyan">Copy JSON</button>
+          <button id="modalDownloadBtn" type="button" class="btn-cinema btn-cinema-gold">Download .JSON</button>
+          <button id="closeJsonModalBtn" type="button" class="btn-cinema" aria-label="Close JSON Modal">✕</button>
+        </div>
+      </div>
+      <pre id="jsonModalContent" class="modal-pre"></pre>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. SELF-CONTAINED D3 COMPATIBILITY LAYER & MASTER DATASET (ZERO CDN RISK)
+    // =========================================================================
+    const d3Lite = {
+      max(arr, accessor) {
+        if (!arr || !arr.length) return 0;
+        let m = -Infinity;
+        for (let i = 0; i < arr.length; i++) {
+          const v = accessor ? accessor(arr[i], i) : arr[i];
+          if (v > m) m = v;
+        }
+        return m === -Infinity ? 0 : m;
+      },
+      scaleLinear() {
+        let dom = [0, 1];
+        let rng = [0, 1];
+        const scale = (val) => {
+          const span = dom[1] - dom[0];
+          const t = span === 0 ? 0 : (val - dom[0]) / span;
+          return rng[0] + t * (rng[1] - rng[0]);
+        };
+        scale.domain = (d) => { if (!d) return dom; dom = d; return scale; };
+        scale.range = (r) => { if (!r) return rng; rng = r; return scale; };
+        return scale;
+      },
+      scaleBand() {
+        let dom = [];
+        let rng = [0, 1];
+        let padInner = 0.1;
+        let padOuter = 0.1;
+        let step = 0;
+        let bw = 0;
+        const recalc = () => {
+          const n = dom.length;
+          const totalSpan = rng[1] - rng[0];
+          if (n === 0) { step = 0; bw = 0; return; }
+          step = totalSpan / Math.max(1, n - padInner + 2 * padOuter);
+          bw = step * (1 - padInner);
+        };
+        const scale = (key) => {
+          const idx = dom.indexOf(key);
+          if (idx === -1) return rng[0];
+          return rng[0] + (padOuter * step) + (idx * step);
+        };
+        scale.domain = (d) => { if (!d) return dom; dom = d; recalc(); return scale; };
+        scale.range = (r) => { if (!r) return rng; rng = r; recalc(); return scale; };
+        scale.padding = (p) => { padInner = p; padOuter = p; recalc(); return scale; };
+        scale.bandwidth = () => bw;
+        return scale;
+      },
+      formatComma(num) {
+        return Math.round(num).toLocaleString("en-US");
+      }
+    };
+
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    function createSvgEl(tag, attrs = {}) {
+      const el = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        el.setAttribute(k, String(v));
+      }
+      return el;
+    }
+
+    function polarToCartesian(cx, cy, r, angleRad) {
+      return {
+        x: cx + r * Math.cos(angleRad),
+        y: cy + r * Math.sin(angleRad)
+      };
+    }
+
+    function describeAnnularSector(cx, cy, innerR, outerR, startAngle, endAngle) {
+      const sweep = endAngle - startAngle;
+      if (sweep <= 0.0005) return "";
+      const clampedEnd = sweep >= Math.PI * 1.9999 ? startAngle + Math.PI * 1.9999 : endAngle;
+      const largeArc = (clampedEnd - startAngle) > Math.PI ? 1 : 0;
+
+      const p1 = polarToCartesian(cx, cy, outerR, startAngle);
+      const p2 = polarToCartesian(cx, cy, outerR, clampedEnd);
+
+      if (innerR <= 0.5) {
+        return [
+          `M ${cx.toFixed(2)} ${cy.toFixed(2)}`,
+          `L ${p1.x.toFixed(2)} ${p1.y.toFixed(2)}`,
+          `A ${outerR.toFixed(2)} ${outerR.toFixed(2)} 0 ${largeArc} 1 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`,
+          "Z"
+        ].join(" ");
+      }
+
+      const p3 = polarToCartesian(cx, cy, innerR, clampedEnd);
+      const p4 = polarToCartesian(cx, cy, innerR, startAngle);
+      return [
+        `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)}`,
+        `A ${outerR.toFixed(2)} ${outerR.toFixed(2)} 0 ${largeArc} 1 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`,
+        `L ${p3.x.toFixed(2)} ${p3.y.toFixed(2)}`,
+        `A ${innerR.toFixed(2)} ${innerR.toFixed(2)} 0 ${largeArc} 0 ${p4.x.toFixed(2)} ${p4.y.toFixed(2)}`,
+        "Z"
+      ].join(" ");
+    }
+
+    const rawRidershipData = [
+      { year: 2014, period: "pre",      subway: 1751287621, bus: 792632407, total: 2543920028, subwayShare: 68.8 },
+      { year: 2015, period: "pre",      subway: 1762565419, bus: 776081306, total: 2538646725, subwayShare: 69.4 },
+      { year: 2016, period: "pre",      subway: 1756814800, bus: 764030270, total: 2520845070, subwayShare: 69.7 },
+      { year: 2017, period: "pre",      subway: 1727366607, bus: 724834684, total: 2452201291, subwayShare: 70.4 },
+      { year: 2018, period: "pre",      subway: 1680060402, bus: 690809496, total: 2370869898, subwayShare: 70.9 },
+      { year: 2019, period: "pre",      subway: 1697787002, bus: 677588084, total: 2375375086, subwayShare: 71.5 },
+      { year: 2020, period: "pandemic", subway:  370096769, bus: 147387699, total:  517484468, subwayShare: 71.5 },
+      { year: 2021, period: "pandemic", subway:  759810246, bus: 381637866, total: 1141448112, subwayShare: 66.6 },
+      { year: 2022, period: "pandemic", subway: 1012505879, bus: 423946824, total: 1436452703, subwayShare: 70.5 },
+      { year: 2023, period: "pandemic", subway: 1150217108, bus: 425539799, total: 1575756907, subwayShare: 73.0 },
+      { year: 2024, period: "pandemic", subway:  987817793, bus: 339204778, total: 1327022571, subwayShare: 74.4 }
+    ];
+
+    const BASELINE_2019_TOTAL = 2375375086;
+    const ridershipData = rawRidershipData.map(d => ({
+      ...d,
+      busShare: Number((100 - d.subwayShare).toFixed(1)),
+      subwayMillions: d.subway / 1e6,
+      busMillions: d.bus / 1e6,
+      totalMillions: d.total / 1e6,
+      pctOf2019: Number(((d.total / BASELINE_2019_TOTAL) * 100).toFixed(1))
+    }));
+
+    const maxTotalRiders = d3Lite.max(ridershipData, d => d.total);
+
+    const yearNotes = {
+      2014: { title: "2014 System Peak (2.54B Trips)", note: "Highest combined ridership in the 11-year window, anchored by 792.6M annual surface bus riders." },
+      2015: { title: "2015 Subway High-Water Mark", note: "Subway volume hits 1.763B trips while early surface bus erosion begins across outer-borough routes." },
+      2016: { title: "2016 Pre-Pandemic Plateau", note: "Combined ridership holds above 2.52B trips as subway share edges toward 70%." },
+      2017: { title: "2017 Subway & Bus Contraction", note: "Infrastructure bottlenecks and emerging ride-hail competition push total trips below 2.46B." },
+      2018: { title: "2018 Ongoing Bus Erosion", note: "Annual bus ridership falls below 700M for the first time in the decade." },
+      2019: { title: "2019 Pre-Pandemic Baseline", note: "Bus ridership completes a -14.5% (-115.0M) pre-COVID decline before the 2020 shockwave." },
+      2020: { title: "2020 COVID-19 Shockwave (-78.2%)", note: "Lockdowns collapse annual transit volume from 2.38B to 517.5M—a historic -78.2% contraction." },
+      2021: { title: "2021 Essential-Worker Bus Surge", note: "Buses rebound faster than subways, lifting bus share to a decade-high 33.4% (Subway 66.6%)." },
+      2022: { title: "2022 Hybrid Work Rebound", note: "Subway ridership crosses 1.01B again as hybrid office schedules reshape weekday commuting." },
+      2023: { title: "2023 Post-Pandemic High", note: "Combined volume reaches 1.58B (66.3% of 2019 baseline), establishing the hybrid ceiling." },
+      2024: { title: "2024 Record Subway Dominance", note: "Subways hit their highest percentage share of total MTA transit volume in modern NYC history in 2024." }
+    };
+
+    const appState = {
+      selectedYearIdx: 10, // Default to 2024 (74.4% Subway Share)
+      sculptureMode: "volume",
+      unifyScales: false,
+      artOverlay: false,
+      donutMode: false,
+      showSubway: true,
+      showBus: true,
+      isPlaying: false,
+      playTimer: null
+    };
+
+    const fmtFull = (n) => d3Lite.formatComma(n);
+    const fmtM = (n) => `${(n / 1e6).toFixed(1)}M`;
+
+    // =========================================================================
+    // 2. VOLUMETRIC CINEMA DUST MOTES (LIGHTWEIGHT CANVAS)
+    // =========================================================================
+    (function initVolumetricDust() {
+      const canvas = document.getElementById("cinemaDustCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      let w = 0;
+      let h = 0;
+      const motes = [];
+      const MOTE_COUNT = 42;
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      const palette = ["rgba(255,212,0,0.35)", "rgba(255,255,255,0.25)", "rgba(0,168,232,0.28)", "rgba(194,62,179,0.24)"];
+      for (let i = 0; i < MOTE_COUNT; i++) {
+        motes.push({
+          x: Math.random() * (w || 1200),
+          y: Math.random() * (h || 800),
+          r: 0.7 + Math.random() * 1.6,
+          vx: (Math.random() - 0.5) * 0.22,
+          vy: -0.08 - Math.random() * 0.18,
+          color: palette[i % palette.length]
+        });
+      }
+
+      function renderDust() {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < motes.length; i++) {
+          const m = motes[i];
+          m.x += m.vx;
+          m.y += m.vy;
+          if (m.y < -10) { m.y = h + 10; m.x = Math.random() * w; }
+          if (m.x < -10) m.x = w + 10;
+          if (m.x > w + 10) m.x = -10;
+
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fillStyle = m.color;
+          ctx.fill();
+        }
+        requestAnimationFrame(renderDust);
+      }
+      requestAnimationFrame(renderDust);
+    })();
+
+    // =========================================================================
+    // 3. TOOLTIP CONTROLLER
+    // =========================================================================
+    const tooltipEl = document.getElementById("d3FloatingTooltip");
+    function showTooltip(ev, html) {
+      if (!tooltipEl) return;
+      tooltipEl.innerHTML = html;
+      tooltipEl.style.opacity = "1";
+      moveTooltip(ev);
+    }
+    function moveTooltip(ev) {
+      if (!tooltipEl) return;
+      const x = Math.min(window.innerWidth - 280, ev.clientX + 14);
+      const y = Math.max(20, ev.clientY - 50);
+      tooltipEl.style.left = `${x}px`;
+      tooltipEl.style.top = `${y}px`;
+    }
+    function hideTooltip() {
+      if (!tooltipEl) return;
+      tooltipEl.style.opacity = "0";
+    }
+
+    // =========================================================================
+    // 4. CRISP YEAR-TRANSITION CHIMES & HOVER MICRO-TICKS (NO AMBIENT SOUND)
+    // =========================================================================
+    class TransitChimeEngine {
+      constructor() {
+        this.ctx = null;
+        this.masterGain = null;
+        this.sfxGain = null;
+        this.soundEnabled = true;
+        this.unlocked = false;
+        this.volume = 0.72;
+        this.lastChimeAt = 0;
+        this.lastTickAt = 0;
+      }
+
+      initContext() {
+        try {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            this.ctx = new AudioCtx();
+
+            this.masterGain = this.ctx.createGain();
+            this.masterGain.gain.value = this.volume;
+            this.masterGain.connect(this.ctx.destination);
+
+            this.sfxGain = this.ctx.createGain();
+            this.sfxGain.gain.value = this.soundEnabled ? 0.85 : 0;
+            this.sfxGain.connect(this.masterGain);
+          }
+          return this.ctx;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      async unlockAndResume() {
+        try {
+          const ctx = this.initContext();
+          if (!ctx) return false;
+          if (ctx.state === "suspended") {
+            await ctx.resume();
+          }
+          if (ctx.state === "running") {
+            this.unlocked = true;
+            this.updateUI();
+            return true;
+          }
+          return false;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      setVolume(vol01) {
+        try {
+          this.volume = Math.max(0, Math.min(1, vol01));
+          if (this.ctx && this.masterGain) {
+            this.masterGain.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.025);
+          }
+        } catch (e) {}
+      }
+
+      async toggleChimesSFX() {
+        try {
+          this.soundEnabled = !this.soundEnabled;
+          await this.unlockAndResume();
+          if (this.ctx && this.sfxGain) {
+            this.sfxGain.gain.setTargetAtTime(this.soundEnabled ? 0.85 : 0, this.ctx.currentTime, 0.025);
+          }
+          if (this.soundEnabled) {
+            await this.playYearSonification(ridershipData[appState.selectedYearIdx], true);
+          }
+          this.updateUI();
+        } catch (e) {}
+      }
+
+      playHoverTick(yearDatum) {
+        try {
+          if (!this.soundEnabled || !this.unlocked || !this.ctx || this.ctx.state !== "running") return;
+          const nowMs = performance.now();
+          if (nowMs - this.lastTickAt < 65) return;
+          this.lastTickAt = nowMs;
+
+          const now = this.ctx.currentTime;
+          const ratio = Math.max(0, Math.min(1, yearDatum.total / maxTotalRiders));
+          const pitch = 660 + ratio * 620;
+
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(pitch, now);
+          osc.frequency.exponentialRampToValueAtTime(pitch * 0.52, now + 0.022);
+
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.025);
+
+          osc.connect(gain);
+          gain.connect(this.sfxGain);
+          osc.start(now);
+          osc.stop(now + 0.028);
+        } catch (e) {}
+      }
+
+      scheduleNote(ctx, dest, freq, startTime, duration, peakGain, waveType = "sine") {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = waveType;
+        osc.frequency.setValueAtTime(freq, startTime);
+
+        gain.gain.setValueAtTime(0.0008, startTime);
+        gain.gain.linearRampToValueAtTime(peakGain, startTime + 0.014);
+        gain.gain.exponentialRampToValueAtTime(0.0008, startTime + duration);
+
+        osc.connect(gain);
+        gain.connect(dest);
+        osc.start(startTime);
+        osc.stop(startTime + duration + 0.02);
+      }
+
+      async playYearSonification(yearDatum, bypassCooldown = false) {
+        try {
+          if (!this.soundEnabled) return;
+          const ready = await this.unlockAndResume();
+          if (!ready || !this.ctx || !this.sfxGain) return;
+
+          const nowMs = performance.now();
+          if (!bypassCooldown && nowMs - this.lastChimeAt < 75) return;
+          this.lastChimeAt = nowMs;
+
+          const now = this.ctx.currentTime;
+          const yearIdx = Math.max(0, ridershipData.findIndex(d => d.year === yearDatum.year));
+
+          // Mechanical turnstile click transient
+          const click = this.ctx.createOscillator();
+          const clickGain = this.ctx.createGain();
+          click.type = "triangle";
+          click.frequency.setValueAtTime(1120, now);
+          click.frequency.exponentialRampToValueAtTime(240, now + 0.03);
+          clickGain.gain.setValueAtTime(0.16, now);
+          clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+          click.connect(clickGain);
+          clickGain.connect(this.sfxGain);
+          click.start(now);
+          click.stop(now + 0.04);
+
+          // 2020 Lockdown Shockwave: Hollow descending glass fifth + sonar echo
+          if (yearDatum.year === 2020) {
+            this.scheduleNote(this.ctx, this.sfxGain, 440.0, now, 0.44, 0.25, "sine");
+            this.scheduleNote(this.ctx, this.sfxGain, 293.66, now + 0.095, 0.62, 0.28, "triangle");
+            this.scheduleNote(this.ctx, this.sfxGain, 293.66, now + 0.30, 0.48, 0.11, "sine");
+            return;
+          }
+
+          const lydianScale = [261.63, 293.66, 329.63, 369.99, 392.0, 440.0, 493.88, 523.25, 587.33, 659.25, 783.99];
+          const root = lydianScale[yearIdx % lydianScale.length];
+          const third = root * 1.25;
+          const fifth = root * 1.5;
+          const octave = root * 2.0;
+
+          if (yearDatum.year <= 2016) {
+            this.scheduleNote(this.ctx, this.sfxGain, root, now, 0.45, 0.22, "sine");
+            this.scheduleNote(this.ctx, this.sfxGain, third, now + 0.045, 0.45, 0.18, "triangle");
+            this.scheduleNote(this.ctx, this.sfxGain, fifth, now + 0.09, 0.48, 0.19, "sine");
+            this.scheduleNote(this.ctx, this.sfxGain, octave, now + 0.135, 0.56, 0.16, "sine");
+          } else if (yearDatum.year >= 2023) {
+            this.scheduleNote(this.ctx, this.sfxGain, fifth, now, 0.38, 0.22, "sine");
+            this.scheduleNote(this.ctx, this.sfxGain, octave, now + 0.075, 0.54, 0.25, "sine");
+            this.scheduleNote(this.ctx, this.sfxGain, octave * 1.25, now + 0.13, 0.50, 0.13, "triangle");
+          } else {
+            this.scheduleNote(this.ctx, this.sfxGain, root, now, 0.38, 0.22, "triangle");
+            this.scheduleNote(this.ctx, this.sfxGain, fifth, now + 0.085, 0.48, 0.23, "sine");
+          }
+        } catch (e) {}
+      }
+
+      updateUI() {
+        const badge = document.getElementById("audioStatusBadge");
+        const sfxText = document.getElementById("sfxStateText");
+        const sfxBtn = document.getElementById("sfxToggleBtn");
+        const eq = document.getElementById("soundEqMeter");
+
+        if (sfxText) sfxText.textContent = this.soundEnabled ? "ON" : "OFF";
+
+        if (this.soundEnabled && this.unlocked) {
+          if (badge) {
+            badge.textContent = "Chimes Active · MTA Door Chimes & Hover Ticks";
+            badge.className = "audio-badge is-active";
+          }
+          if (eq) eq.classList.add("eq-active");
+        } else if (this.soundEnabled && !this.unlocked) {
+          if (badge) {
+            badge.textContent = "Chimes Ready (Click any year)";
+            badge.className = "audio-badge";
+          }
+          if (eq) eq.classList.remove("eq-active");
+        } else {
+          if (badge) {
+            badge.textContent = "Chimes Muted";
+            badge.className = "audio-badge is-muted";
+          }
+          if (eq) eq.classList.remove("eq-active");
+        }
+
+        if (sfxBtn) {
+          sfxBtn.className = this.soundEnabled
+            ? "btn-cinema btn-cinema-gold"
+            : "btn-cinema";
+        }
+      }
+    }
+
+    const soundEngine = new TransitChimeEngine();
+
+    ["pointerdown", "keydown"].forEach(evtName => {
+      window.addEventListener(evtName, () => {
+        if (!soundEngine.unlocked) {
+          soundEngine.unlockAndResume();
+        }
+      }, { passive: true });
+    });
+
+    // =========================================================================
+    // 5. ACT I: KINETIC RADIAL VINYL-GROOVE SCULPTURE + ORBITING PULSES
+    // =========================================================================
+    const sculptureBox = 520;
+    const sculptureCenter = sculptureBox / 2;
+    const innerCoreR = 54;
+    const outerRimR = 232;
+    const ringStep = (outerRimR - innerCoreR) / (ridershipData.length - 1);
+
+    let pulseDotsSvgGroup = null;
+    let pulseState = [];
+
+    function renderVinylSculpture() {
+      try {
+        const container = document.getElementById("d3-vinyl-sculpture-container");
+        if (!container) return;
+        container.innerHTML = "";
+
+        const svg = createSvgEl("svg", {
+          viewBox: `0 0 ${sculptureBox} ${sculptureBox}`,
+          style: "display:block;width:100%;height:100%;overflow:visible;user-select:none;"
+        });
+
+        // Radial glow gradient for active ring highlight
+        const defs = createSvgEl("defs");
+        const radialGlow = createSvgEl("radialGradient", { id: "cinemaCoreGlow", cx: "50%", cy: "50%", r: "50%" });
+        radialGlow.appendChild(createSvgEl("stop", { offset: "0%", "stop-color": "#FFD400", "stop-opacity": "0.18" }));
+        radialGlow.appendChild(createSvgEl("stop", { offset: "70%", "stop-color": "#C23EB3", "stop-opacity": "0.05" }));
+        radialGlow.appendChild(createSvgEl("stop", { offset: "100%", "stop-color": "#000000", "stop-opacity": "0" }));
+        defs.appendChild(radialGlow);
+        svg.appendChild(defs);
+
+        const root = createSvgEl("g", {
+          transform: `translate(${sculptureCenter}, ${sculptureCenter})`
+        });
+
+        root.appendChild(createSvgEl("circle", {
+          r: outerRimR + 18,
+          fill: "url(#cinemaCoreGlow)"
+        }));
+
+        // Subtle groove tracks
+        ridershipData.forEach((d, i) => {
+          const r = innerCoreR + i * ringStep;
+          root.appendChild(createSvgEl("circle", {
+            r,
+            fill: "none",
+            stroke: d.year === 2020 ? "rgba(255, 59, 92, 0.42)" : "rgba(255, 255, 255, 0.08)",
+            "stroke-width": 1,
+            "stroke-dasharray": d.year === 2020 ? "4,4" : "none"
+          }));
+        });
+
+        // Radial degree ticks every 45 deg
+        for (let deg = 0; deg < 360; deg += 45) {
+          const rad = (deg * Math.PI) / 180;
+          root.appendChild(createSvgEl("line", {
+            x1: (Math.cos(rad) * (innerCoreR - 8)).toFixed(2),
+            y1: (Math.sin(rad) * (innerCoreR - 8)).toFixed(2),
+            x2: (Math.cos(rad) * (outerRimR + 8)).toFixed(2),
+            y2: (Math.sin(rad) * (outerRimR + 8)).toFixed(2),
+            stroke: "rgba(255, 255, 255, 0.05)",
+            "stroke-width": 1
+          }));
+        }
+
+        // Reference markers for "% of 2019 Baseline" mode
+        if (appState.sculptureMode === "baseline2019") {
+          [0.7, 1.0].forEach(ratio => {
+            const angle = -Math.PI / 2 + ratio * Math.PI * 2;
+            const labelR = outerRimR + 18;
+            root.appendChild(createSvgEl("line", {
+              x1: 0,
+              y1: 0,
+              x2: (Math.cos(angle) * (outerRimR + 10)).toFixed(2),
+              y2: (Math.sin(angle) * (outerRimR + 10)).toFixed(2),
+              stroke: ratio === 0.7 ? "#00A8E8" : "#FFD400",
+              "stroke-width": 1.3,
+              "stroke-dasharray": "3,3"
+            }));
+            const lbl = createSvgEl("text", {
+              x: (Math.cos(angle) * labelR).toFixed(2),
+              y: (Math.sin(angle) * labelR).toFixed(2),
+              "text-anchor": "middle",
+              dy: "0.35em",
+              fill: ratio === 0.7 ? "#00A8E8" : "#FFD400",
+              "font-family": "JetBrains Mono, monospace",
+              "font-size": "10px",
+              "font-weight": "700"
+            });
+            lbl.textContent = `${Math.round(ratio * 100)}%`;
+            root.appendChild(lbl);
+          });
+        }
+
+        const startAngleBase = -Math.PI / 2;
+        const grooveStroke = Math.max(4.5, ringStep * 0.44);
+
+        ridershipData.forEach((d, idx) => {
+          const r = innerCoreR + idx * ringStep;
+          const isSelected = idx === appState.selectedYearIdx;
+          const isShockYear = d.year === 2020;
+
+          let subwayFrac = 0;
+          let busFrac = 0;
+
+          if (appState.sculptureMode === "volume") {
+            const totalSweep = (d.total / maxTotalRiders) * Math.PI * 1.85;
+            subwayFrac = totalSweep * (d.subway / d.total);
+            busFrac = totalSweep * (d.bus / d.total);
+          } else if (appState.sculptureMode === "baseline2019") {
+            const baseSweep = Math.min(1.15, d.total / BASELINE_2019_TOTAL) * Math.PI * 1.85;
+            subwayFrac = baseSweep * (d.subway / d.total);
+            busFrac = baseSweep * (d.bus / d.total);
+          } else {
+            subwayFrac = (d.subwayShare / 100) * Math.PI * 2;
+            busFrac = (d.busShare / 100) * Math.PI * 2;
+          }
+
+          const ringGroup = createSvgEl("g", { style: "cursor:pointer;" });
+          ringGroup.addEventListener("click", () => {
+            stopTour();
+            selectYear(idx, true);
+          });
+          ringGroup.addEventListener("mouseenter", (ev) => {
+            soundEngine.playHoverTick(d);
+            showTooltip(ev, `
+              <div style="font-weight:700;color:#FFD400;margin-bottom:4px;">${d.year} · Vinyl Groove</div>
+              <div>Total: <strong>${fmtFull(d.total)}</strong> (${d.pctOf2019}% of 2019)</div>
+              <div style="color:#F28AE8;">Subway: <strong>${fmtM(d.subway)}</strong> (${d.subwayShare}%)</div>
+              <div style="color:#4CE09B;">Bus: <strong>${fmtM(d.bus)}</strong> (${d.busShare}%)</div>
+            `);
+          });
+          ringGroup.addEventListener("mousemove", moveTooltip);
+          ringGroup.addEventListener("mouseleave", hideTooltip);
+
+          if (isSelected) {
+            ringGroup.appendChild(createSvgEl("circle", {
+              r,
+              fill: "none",
+              stroke: isShockYear ? "#FF3B5C" : "#FFD400",
+              "stroke-width": grooveStroke + 6,
+              opacity: 0.26
+            }));
+          }
+
+          const rInner = Math.max(1, r - grooveStroke / 2);
+          const rOuter = r + grooveStroke / 2;
+
+          if (appState.showSubway && subwayFrac > 0.01) {
+            const dSub = describeAnnularSector(0, 0, rInner, rOuter, startAngleBase, startAngleBase + subwayFrac);
+            if (dSub) {
+              ringGroup.appendChild(createSvgEl("path", {
+                d: dSub,
+                fill: "#C23EB3",
+                opacity: isSelected ? 1 : 0.86
+              }));
+            }
+          }
+
+          if (appState.showBus && busFrac > 0.01) {
+            const busStart = appState.showSubway ? startAngleBase + subwayFrac : startAngleBase;
+            const dBus = describeAnnularSector(0, 0, rInner, rOuter, busStart, busStart + busFrac);
+            if (dBus) {
+              ringGroup.appendChild(createSvgEl("path", {
+                d: dBus,
+                fill: "#00A859",
+                opacity: isSelected ? 1 : 0.86
+              }));
+            }
+          }
+
+          if (isShockYear) {
+            ringGroup.appendChild(createSvgEl("circle", {
+              r,
+              fill: "none",
+              stroke: "#FF3B5C",
+              "stroke-width": 2.2,
+              "stroke-dasharray": "6,5"
+            }));
+          }
+
+          const yearLabel = createSvgEl("text", {
+            x: (-r - 10).toFixed(2),
+            y: 0,
+            "text-anchor": "end",
+            dy: "0.34em",
+            fill: isSelected ? "#FFD400" : isShockYear ? "#FF7A90" : "#94A3B8",
+            "font-family": "JetBrains Mono, monospace",
+            "font-size": isSelected ? "10.5px" : "9px",
+            "font-weight": isSelected ? "700" : "500"
+          });
+          yearLabel.textContent = d.year;
+          ringGroup.appendChild(yearLabel);
+
+          root.appendChild(ringGroup);
+        });
+
+        // Center medallion
+        const activeYear = ridershipData[appState.selectedYearIdx];
+        root.appendChild(createSvgEl("circle", {
+          r: innerCoreR - 12,
+          fill: "#06060B",
+          stroke: "rgba(255, 212, 0, 0.5)",
+          "stroke-width": 1.5
+        }));
+
+        const hubYear = createSvgEl("text", {
+          y: -5,
+          "text-anchor": "middle",
+          fill: "#FFD400",
+          "font-family": "Anton, sans-serif",
+          "font-size": "21px"
+        });
+        hubYear.textContent = activeYear.year;
+        root.appendChild(hubYear);
+
+        const hubTotal = createSvgEl("text", {
+          y: 13,
+          "text-anchor": "middle",
+          fill: "#E2E8F0",
+          "font-family": "JetBrains Mono, monospace",
+          "font-size": "9.5px"
+        });
+        hubTotal.textContent = `${(activeYear.total / 1e9).toFixed(2)}B`;
+        root.appendChild(hubTotal);
+
+        pulseDotsSvgGroup = createSvgEl("g", { class: "orbiting-pulses", "pointer-events": "none" });
+        root.appendChild(pulseDotsSvgGroup);
+
+        svg.appendChild(root);
+        container.appendChild(svg);
+        rebuildPulseState();
+      } catch (err) {
+        const container = document.getElementById("d3-vinyl-sculpture-container");
+        if (container) {
+          container.innerHTML = `<div style="font-size:12px;font-family:monospace;color:#FFD400;padding:16px;">Sculpture view active for ${ridershipData[appState.selectedYearIdx].year}.</div>`;
+        }
+      }
+    }
+
+    function rebuildPulseState() {
+      pulseState = [];
+      ridershipData.forEach((d, idx) => {
+        const r = innerCoreR + idx * ringStep;
+        const speedFactor = 0.25 + (d.total / maxTotalRiders) * 1.1;
+        const pulseCount = d.year === 2020 ? 1 : (idx === appState.selectedYearIdx ? 3 : 2);
+
+        for (let p = 0; p < pulseCount; p++) {
+          const isSub = (p % 2 === 0 && appState.showSubway) || !appState.showBus;
+          if (isSub && !appState.showSubway) continue;
+          if (!isSub && !appState.showBus) continue;
+
+          pulseState.push({
+            yearIdx: idx,
+            radius: r,
+            angle: (p / pulseCount) * Math.PI * 2 + idx * 0.4,
+            speed: (isSub ? 0.009 : 0.007) * speedFactor,
+            color: d.year === 2020 ? "#FF3B5C" : (isSub ? "#F28AE8" : "#4CE09B"),
+            dotR: idx === appState.selectedYearIdx ? 3.6 : 2.3
+          });
+        }
+      });
+    }
+
+    function stepOrbitingPulses() {
+      if (pulseDotsSvgGroup && pulseState.length > 0) {
+        pulseState.forEach(pt => {
+          pt.angle = (pt.angle + pt.speed) % (Math.PI * 2);
+        });
+
+        while (pulseDotsSvgGroup.firstChild) {
+          pulseDotsSvgGroup.removeChild(pulseDotsSvgGroup.firstChild);
+        }
+
+        pulseState.forEach(pt => {
+          pulseDotsSvgGroup.appendChild(createSvgEl("circle", {
+            cx: (Math.cos(pt.angle) * pt.radius).toFixed(2),
+            cy: (Math.sin(pt.angle) * pt.radius).toFixed(2),
+            r: pt.dotR,
+            fill: pt.color,
+            opacity: pt.yearIdx === appState.selectedYearIdx ? 1 : 0.72
+          }));
+        });
+      }
+      requestAnimationFrame(stepOrbitingPulses);
+    }
+
+    // =========================================================================
+    // 6. ACT II: DUAL-PERIOD BAR CHART (2014–2019 vs. 2020–2024) + WAVE OVERLAY
+    // =========================================================================
+    function renderDualPeriodBarChart() {
+      try {
+        const container = document.getElementById("d3-dual-bars-container");
+        if (!container) return;
+        container.innerHTML = "";
+
+        const totalWidth = Math.max(680, container.clientWidth || 960);
+        const height = 380;
+        const margin = { top: 28, right: 20, bottom: 52, left: 56 };
+        const gapBetweenPanels = 44;
+
+        const usableWidth = totalWidth - margin.left - margin.right - gapBetweenPanels;
+        const leftW = usableWidth * 0.56;
+        const rightW = usableWidth * 0.44;
+        const innerH = height - margin.top - margin.bottom;
+
+        const svg = createSvgEl("svg", {
+          viewBox: `0 0 ${totalWidth} ${height}`,
+          style: "display:block;width:100%;height:auto;overflow:visible;user-select:none;"
+        });
+
+        const preData = ridershipData.filter(d => d.period === "pre");
+        const panData = ridershipData.filter(d => d.period === "pandemic");
+
+        const leftMax = 2000;
+        const rightMax = appState.unifyScales ? 2000 : 1200;
+
+        function drawPanel(panelData, panelX, panelW, yMax, yStep, panelTitle) {
+          const g = createSvgEl("g", { transform: `translate(${panelX}, ${margin.top})` });
+
+          const titleEl = createSvgEl("text", {
+            x: panelW / 2,
+            y: -12,
+            "text-anchor": "middle",
+            fill: "#94A3B8",
+            "font-family": "JetBrains Mono, monospace",
+            "font-size": "10.5px"
+          });
+          titleEl.textContent = panelTitle;
+          g.appendChild(titleEl);
+
+          const xBand = d3Lite.scaleBand().domain(panelData.map(d => d.year)).range([0, panelW]).padding(0.24);
+          const groupW = xBand.bandwidth();
+
+          const activeSeries = [];
+          if (appState.showSubway) activeSeries.push("subway");
+          if (appState.showBus) activeSeries.push("bus");
+          const barW = activeSeries.length > 0 ? (groupW - (activeSeries.length > 1 ? 3 : 0)) / activeSeries.length : groupW;
+
+          const yScale = d3Lite.scaleLinear().domain([0, yMax]).range([innerH, 0]);
+
+          for (let t = 0; t <= yMax; t += yStep) {
+            const yy = yScale(t);
+            g.appendChild(createSvgEl("line", {
+              x1: 0,
+              x2: panelW,
+              y1: yy.toFixed(2),
+              y2: yy.toFixed(2),
+              stroke: t === 0 ? "rgba(255,255,255,0.28)" : "rgba(255,255,255,0.08)",
+              "stroke-width": t === 0 ? 1.2 : 1
+            }));
+
+            const tickLbl = createSvgEl("text", {
+              x: -8,
+              y: yy.toFixed(2),
+              dy: "0.32em",
+              "text-anchor": "end",
+              fill: "#CBD5E1",
+              "font-family": "JetBrains Mono, monospace",
+              "font-size": "10.5px"
+            });
+            tickLbl.textContent = t === 0 ? "0" : `${t} M`;
+            g.appendChild(tickLbl);
+          }
+
+          g.appendChild(createSvgEl("line", {
+            x1: 0,
+            x2: 0,
+            y1: 0,
+            y2: innerH,
+            stroke: "rgba(255,255,255,0.28)",
+            "stroke-width": 1.2
+          }));
+
+          const subPoints = [];
+          const busPoints = [];
+
+          panelData.forEach((d) => {
+            const gx = xBand(d.year);
+            const isSelected = ridershipData[appState.selectedYearIdx].year === d.year;
+
+            let cursorX = gx;
+
+            if (appState.showSubway) {
+              const sy = yScale(d.subwayMillions);
+              const sh = Math.max(0, innerH - sy);
+              const subRect = createSvgEl("rect", {
+                x: cursorX.toFixed(2),
+                y: sy.toFixed(2),
+                width: barW.toFixed(2),
+                height: sh.toFixed(2),
+                rx: 2,
+                fill: "#C23EB3",
+                opacity: isSelected ? 1 : 0.88,
+                stroke: isSelected ? "#FFD400" : "none",
+                "stroke-width": isSelected ? 1.8 : 0,
+                style: "cursor:pointer;"
+              });
+              subRect.addEventListener("click", () => {
+                const fullIdx = ridershipData.findIndex(item => item.year === d.year);
+                if (fullIdx !== -1) {
+                  stopTour();
+                  selectYear(fullIdx, true);
+                }
+              });
+              subRect.addEventListener("mouseenter", (ev) => {
+                soundEngine.playHoverTick(d);
+                showTooltip(ev, `
+                  <div style="font-weight:700;color:#F28AE8;margin-bottom:4px;">${d.year} · Subway Riders</div>
+                  <div>Exact: <strong>${fmtFull(d.subway)}</strong></div>
+                  <div>Volume: <strong>${fmtM(d.subway)}</strong> (${d.subwayShare}% share)</div>
+                `);
+              });
+              subRect.addEventListener("mousemove", moveTooltip);
+              subRect.addEventListener("mouseleave", hideTooltip);
+              g.appendChild(subRect);
+
+              subPoints.push({ x: cursorX + barW / 2, y: sy });
+              cursorX += barW + (activeSeries.length > 1 ? 3 : 0);
+            }
+
+            if (appState.showBus) {
+              const by = yScale(d.busMillions);
+              const bh = Math.max(0, innerH - by);
+              const busRect = createSvgEl("rect", {
+                x: cursorX.toFixed(2),
+                y: by.toFixed(2),
+                width: barW.toFixed(2),
+                height: bh.toFixed(2),
+                rx: 2,
+                fill: "#00A859",
+                opacity: isSelected ? 1 : 0.88,
+                stroke: isSelected ? "#FFD400" : "none",
+                "stroke-width": isSelected ? 1.8 : 0,
+                style: "cursor:pointer;"
+              });
+              busRect.addEventListener("click", () => {
+                const fullIdx = ridershipData.findIndex(item => item.year === d.year);
+                if (fullIdx !== -1) {
+                  stopTour();
+                  selectYear(fullIdx, true);
+                }
+              });
+              busRect.addEventListener("mouseenter", (ev) => {
+                soundEngine.playHoverTick(d);
+                showTooltip(ev, `
+                  <div style="font-weight:700;color:#4CE09B;margin-bottom:4px;">${d.year} · Bus Riders</div>
+                  <div>Exact: <strong>${fmtFull(d.bus)}</strong></div>
+                  <div>Volume: <strong>${fmtM(d.bus)}</strong> (${d.busShare}% share)</div>
+                `);
+              });
+              busRect.addEventListener("mousemove", moveTooltip);
+              busRect.addEventListener("mouseleave", hideTooltip);
+              g.appendChild(busRect);
+
+              busPoints.push({ x: cursorX + barW / 2, y: by });
+            }
+
+            const yrLbl = createSvgEl("text", {
+              x: (gx + groupW / 2).toFixed(2),
+              y: innerH + 18,
+              "text-anchor": "middle",
+              fill: isSelected ? "#FFD400" : "#E2E8F0",
+              "font-weight": isSelected ? "700" : "400",
+              "font-family": "JetBrains Mono, monospace",
+              "font-size": "11px"
+            });
+            yrLbl.textContent = d.year;
+            g.appendChild(yrLbl);
+          });
+
+          if (appState.artOverlay) {
+            if (subPoints.length > 1) {
+              const subPathD = subPoints.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(2)} ${p.y.toFixed(2)}`).join(" ");
+              g.appendChild(createSvgEl("path", {
+                d: subPathD,
+                fill: "none",
+                stroke: "#FFD400",
+                "stroke-width": 2.4
+              }));
+            }
+            if (busPoints.length > 1) {
+              const busPathD = busPoints.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(2)} ${p.y.toFixed(2)}`).join(" ");
+              g.appendChild(createSvgEl("path", {
+                d: busPathD,
+                fill: "none",
+                stroke: "#00A8E8",
+                "stroke-width": 2.2,
+                "stroke-dasharray": "5,3"
+              }));
+            }
+          }
+
+          svg.appendChild(g);
+        }
+
+        drawPanel(preData, margin.left, leftW, leftMax, 500, "Pre-Pandemic (2014–2019) · 0–2000M");
+        drawPanel(
+          panData,
+          margin.left + leftW + gapBetweenPanels,
+          rightW,
+          rightMax,
+          appState.unifyScales ? 500 : 200,
+          appState.unifyScales
+            ? "Pandemic & Recovery (2020–2024) · Unified 0–2000M"
+            : "Pandemic & Recovery (2020–2024) · 0–1200M"
+        );
+
+        const xAxisLabel = createSvgEl("text", {
+          x: totalWidth / 2,
+          y: height - 6,
+          "text-anchor": "middle",
+          fill: "#FFD400",
+          "font-family": "JetBrains Mono, monospace",
+          "font-size": "11px"
+        });
+        xAxisLabel.textContent = "(Annual Passenger Trips)";
+        svg.appendChild(xAxisLabel);
+
+        container.appendChild(svg);
+      } catch (err) {
+        const container = document.getElementById("d3-dual-bars-container");
+        if (container) {
+          container.innerHTML = `<div style="font-size:12px;font-family:monospace;color:#FFD400;padding:16px;">Bar chart active.</div>`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // 7. ACT III: MARKET SHARE PIE / DONUT CHART (DEFAULT 2024: 74.4% SUBWAY)
+    // =========================================================================
+    function renderSharePieChart() {
+      try {
+        const container = document.getElementById("d3-share-pie-container");
+        if (!container) return;
+        container.innerHTML = "";
+
+        const d = ridershipData[appState.selectedYearIdx];
+        const boxSize = 340;
+        const cx = boxSize / 2;
+        const cy = boxSize / 2;
+        const radius = boxSize / 2 - 14;
+        const innerR = appState.donutMode ? radius * 0.56 : 0;
+
+        const svg = createSvgEl("svg", {
+          viewBox: `0 0 ${boxSize} ${boxSize}`,
+          style: "display:block;width:100%;height:100%;overflow:visible;user-select:none;"
+        });
+
+        const slices = [
+          { label: "Subway Riders", pct: d.subwayShare, count: d.subway, color: "#C23EB3" },
+          { label: "Bus Riders", pct: d.busShare, count: d.bus, color: "#00A859" }
+        ];
+
+        let currentAngle = -Math.PI / 2;
+        slices.forEach(s => {
+          const sweep = (s.pct / 100) * Math.PI * 2;
+          const endAngle = currentAngle + sweep;
+          const midAngle = currentAngle + sweep / 2;
+
+          const pathD = describeAnnularSector(cx, cy, innerR, radius, currentAngle, endAngle);
+          if (pathD) {
+            const pathEl = createSvgEl("path", {
+              d: pathD,
+              fill: s.color,
+              stroke: "#030306",
+              "stroke-width": 2.5,
+              style: "cursor:pointer;"
+            });
+            pathEl.addEventListener("mouseenter", (ev) => {
+              soundEngine.playHoverTick(d);
+              showTooltip(ev, `
+                <div style="font-weight:700;margin-bottom:4px;color:${s.pct >= 50 ? '#F28AE8' : '#4CE09B'}">${d.year} · ${s.label}</div>
+                <div>Share: <strong>${s.pct.toFixed(1)}%</strong></div>
+                <div>Rides: <strong>${fmtFull(s.count)}</strong></div>
+              `);
+            });
+            pathEl.addEventListener("mousemove", moveTooltip);
+            pathEl.addEventListener("mouseleave", hideTooltip);
+            svg.appendChild(pathEl);
+          }
+
+          const labelR = appState.donutMode ? (innerR + radius) / 2 : radius * 0.58;
+          const lp = polarToCartesian(cx, cy, labelR, midAngle);
+          const lbl = createSvgEl("text", {
+            x: lp.x.toFixed(2),
+            y: lp.y.toFixed(2),
+            "text-anchor": "middle",
+            dy: "0.35em",
+            fill: "#FFFFFF",
+            "font-family": "JetBrains Mono, monospace",
+            "font-size": "13px",
+            "font-weight": "700",
+            "pointer-events": "none"
+          });
+          lbl.textContent = `${s.pct.toFixed(1)}%`;
+          svg.appendChild(lbl);
+
+          currentAngle = endAngle;
+        });
+
+        if (appState.donutMode) {
+          const centerBig = createSvgEl("text", {
+            x: cx,
+            y: cy - 6,
+            "text-anchor": "middle",
+            fill: "#FFD400",
+            "font-family": "Anton, sans-serif",
+            "font-size": "25px"
+          });
+          centerBig.textContent = `${d.subwayShare.toFixed(1)}%`;
+          svg.appendChild(centerBig);
+
+          const centerSub = createSvgEl("text", {
+            x: cx,
+            y: cy + 15,
+            "text-anchor": "middle",
+            fill: "#CBD5E1",
+            "font-family": "JetBrains Mono, monospace",
+            "font-size": "10px"
+          });
+          centerSub.textContent = `${d.year} SUBWAY`;
+          svg.appendChild(centerSub);
+        }
+
+        document.getElementById("pieChartYearLabel").textContent =
+          `${d.year} MODAL SHARE${d.year === 2024 ? " (ALL-TIME HIGH)" : ""}`;
+        document.getElementById("pieSubwayStat").textContent = `${d.subwayShare.toFixed(1)}%`;
+        document.getElementById("pieBusStat").textContent = `${d.busShare.toFixed(1)}%`;
+
+        container.appendChild(svg);
+      } catch (err) {
+        const container = document.getElementById("d3-share-pie-container");
+        if (container) {
+          container.innerHTML = `<div style="font-size:12px;font-family:monospace;color:#FFD400;padding:16px;">Pie chart active.</div>`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // 8. UI SYNCHRONIZATION, TIMELINE CONTROLS & CHIME TRIGGERS
+    // =========================================================================
+    function syncAllUI() {
+      const d = ridershipData[appState.selectedYearIdx];
+      const meta = yearNotes[d.year] || { title: `${d.year} Ridership`, note: "" };
+
+      document.getElementById("yearScrubber").value = appState.selectedYearIdx;
+      document.getElementById("activeYearBadge").textContent = d.year;
+      document.getElementById("activeSubwayVal").textContent = fmtFull(d.subway);
+      document.getElementById("activeBusVal").textContent = fmtFull(d.bus);
+      document.getElementById("activeShareVal").textContent = `${d.subwayShare.toFixed(1)}%`;
+
+      document.getElementById("placardYearTag").textContent = d.year;
+      document.getElementById("placardHeadline").textContent = meta.title;
+      document.getElementById("placardNarrative").textContent = meta.note;
+      document.getElementById("placardTotal").textContent = fmtFull(d.total);
+      document.getElementById("placardSubway").textContent = fmtFull(d.subway);
+      document.getElementById("placardBus").textContent = fmtFull(d.bus);
+      document.getElementById("placardVs2019").textContent = `${d.pctOf2019.toFixed(1)}%`;
+      document.getElementById("placardSubPct").textContent = `${d.subwayShare.toFixed(1)}%`;
+      document.getElementById("placardBusPct").textContent = `${d.busShare.toFixed(1)}%`;
+      document.getElementById("placardSubBar").style.width = `${d.subwayShare}%`;
+      document.getElementById("placardBusBar").style.width = `${d.busShare}%`;
+
+      const periodBadge = document.getElementById("activePeriodBadge");
+      if (d.period === "pre") {
+        periodBadge.textContent = "Pre-Pandemic (2014–2019)";
+        periodBadge.style.background = "rgba(0, 168, 89, 0.2)";
+        periodBadge.style.color = "#4CE09B";
+        periodBadge.style.borderColor = "rgba(0, 168, 89, 0.45)";
+      } else {
+        periodBadge.textContent = "Pandemic / Recovery (2020–2024)";
+        periodBadge.style.background = "rgba(194, 62, 179, 0.2)";
+        periodBadge.style.color = "#F28AE8";
+        periodBadge.style.borderColor = "rgba(194, 62, 179, 0.45)";
+      }
+
+      document.querySelectorAll(".year-pill-btn").forEach((btn, idx) => {
+        const isShock = ridershipData[idx].year === 2020;
+        btn.className = "year-pill-btn" +
+          (idx === appState.selectedYearIdx ? " active" : "") +
+          (isShock ? " shock-year" : "");
+      });
+
+      document.querySelectorAll(".share-chip-btn").forEach((btn, idx) => {
+        btn.className = "share-chip-btn" + (idx === appState.selectedYearIdx ? " active" : "");
+      });
+
+      document.getElementById("calloutSharePct").textContent = `${d.subwayShare.toFixed(1)}%`;
+      document.getElementById("calloutShareTitle").innerHTML = d.year === 2024
+        ? `Subway Share <span style="font-size:13px;font-family:'JetBrains Mono',monospace;font-weight:400;color:#FFD400;">(2024 All-Time High)</span>`
+        : `Subway Share <span style="font-size:13px;font-family:'JetBrains Mono',monospace;font-weight:400;color:#38BDF8;">(${d.year} Snapshot)</span>`;
+
+      document.getElementById("calloutShareDesc").innerHTML = d.year === 2024
+        ? `Subways hit their highest percentage share of total MTA transit volume in modern NYC history in 2024—accounting for <span style="font-family:'JetBrains Mono',monospace;color:#F28AE8;">${fmtFull(d.subway)}</span> of <span style="font-family:'JetBrains Mono',monospace;color:#FFFFFF;">${fmtFull(d.total)}</span> combined trips vs. <span style="font-family:'JetBrains Mono',monospace;color:#4CE09B;">${fmtFull(d.bus)}</span> bus trips (<span style="font-family:'JetBrains Mono',monospace;color:#4CE09B;">${d.busShare.toFixed(1)}%</span>).`
+        : `In ${d.year}, subways represented <span style="font-family:'JetBrains Mono',monospace;color:#FFD400;">${d.subwayShare.toFixed(1)}%</span> (<span style="font-family:'JetBrains Mono',monospace;color:#F28AE8;">${fmtFull(d.subway)}</span>) and buses <span style="font-family:'JetBrains Mono',monospace;color:#4CE09B;">${d.busShare.toFixed(1)}%</span> (<span style="font-family:'JetBrains Mono',monospace;color:#4CE09B;">${fmtFull(d.bus)}</span>) of <span style="font-family:'JetBrains Mono',monospace;color:#FFFFFF;">${fmtFull(d.total)}</span> total trips.`;
+
+      renderVinylSculpture();
+      renderDualPeriodBarChart();
+      renderSharePieChart();
+    }
+
+    function selectYear(idx, triggerSFX = true) {
+      const clamped = Math.max(0, Math.min(ridershipData.length - 1, idx));
+      const changed = clamped !== appState.selectedYearIdx;
+      appState.selectedYearIdx = clamped;
+      syncAllUI();
+      if (triggerSFX) {
+        soundEngine.playYearSonification(ridershipData[clamped], !changed);
+      }
+    }
+
+    // Build year pills and share chips
+    const pillsContainer = document.getElementById("yearPillButtons");
+    const chipsContainer = document.getElementById("shareYearChips");
+
+    ridershipData.forEach((d, idx) => {
+      const pill = document.createElement("button");
+      pill.type = "button";
+      pill.textContent = d.year;
+      pill.className = "year-pill-btn" + (d.year === 2020 ? " shock-year" : "");
+      pill.addEventListener("click", () => {
+        stopTour();
+        selectYear(idx, true);
+      });
+      pillsContainer.appendChild(pill);
+
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.textContent = d.year;
+      chip.className = "share-chip-btn";
+      chip.addEventListener("click", () => {
+        stopTour();
+        selectYear(idx, true);
+      });
+      chipsContainer.appendChild(chip);
+    });
+
+    document.getElementById("yearScrubber").addEventListener("input", (e) => {
+      stopTour();
+      selectYear(parseInt(e.target.value, 10), true);
+    });
+
+    document.getElementById("prevYearBtn").addEventListener("click", () => {
+      stopTour();
+      const prev = (appState.selectedYearIdx - 1 + ridershipData.length) % ridershipData.length;
+      selectYear(prev, true);
+    });
+
+    document.getElementById("nextYearBtn").addEventListener("click", () => {
+      stopTour();
+      const next = (appState.selectedYearIdx + 1) % ridershipData.length;
+      selectYear(next, true);
+    });
+
+    // Sound control listeners
+    document.getElementById("sfxToggleBtn").addEventListener("click", () => {
+      soundEngine.toggleChimesSFX();
+    });
+
+    document.getElementById("testChimeBtn").addEventListener("click", () => {
+      soundEngine.soundEnabled = true;
+      if (soundEngine.ctx && soundEngine.sfxGain) {
+        soundEngine.sfxGain.gain.setTargetAtTime(0.85, soundEngine.ctx.currentTime, 0.02);
+      }
+      soundEngine.playYearSonification(ridershipData[appState.selectedYearIdx], true);
+      soundEngine.updateUI();
+    });
+
+    document.getElementById("masterVolumeSlider").addEventListener("input", (e) => {
+      const v = parseInt(e.target.value, 10) / 100;
+      soundEngine.setVolume(v);
+    });
+
+    // Sculpture mode buttons
+    const sculptureModeHints = {
+      volume: "Arc sweep scales to annual ridership",
+      baseline2019: "Markers show 70% hybrid plateau & 100% 2019 baseline",
+      share: "Full 360° groove split by Subway vs. Bus share"
+    };
+
+    document.querySelectorAll(".sculpture-mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const mode = btn.getAttribute("data-sculpture-mode");
+        appState.sculptureMode = mode;
+        document.querySelectorAll(".sculpture-mode-btn").forEach(b => {
+          b.classList.toggle("active", b.getAttribute("data-sculpture-mode") === mode);
+        });
+        document.getElementById("sculptureModeHint").textContent = sculptureModeHints[mode] || "";
+        renderVinylSculpture();
+        soundEngine.playHoverTick(ridershipData[appState.selectedYearIdx]);
+      });
+    });
+
+    function stopTour() {
+      appState.isPlaying = false;
+      document.getElementById("tourToggleBtn").textContent = "▶ Auto-Play Tour";
+      if (appState.playTimer) {
+        clearInterval(appState.playTimer);
+        appState.playTimer = null;
+      }
+    }
+
+    document.getElementById("tourToggleBtn").addEventListener("click", () => {
+      if (appState.isPlaying) {
+        stopTour();
+      } else {
+        appState.isPlaying = true;
+        document.getElementById("tourToggleBtn").textContent = "❚❚ Pause Tour";
+        if (appState.selectedYearIdx === ridershipData.length - 1) {
+          selectYear(0, true);
+        } else {
+          soundEngine.playYearSonification(ridershipData[appState.selectedYearIdx], true);
+        }
+        appState.playTimer = setInterval(() => {
+          const next = (appState.selectedYearIdx + 1) % ridershipData.length;
+          selectYear(next, true);
+        }, 1500);
+      }
+    });
+
+    document.getElementById("unifyScaleBtn").addEventListener("click", () => {
+      appState.unifyScales = !appState.unifyScales;
+      document.getElementById("axisModeLabel").textContent = appState.unifyScales
+        ? "Unified Scale (2000M Both)"
+        : "Poster Dual Scale (2000M / 1200M)";
+      renderDualPeriodBarChart();
+    });
+
+    document.getElementById("toggleArtOverlayBtn").addEventListener("click", () => {
+      appState.artOverlay = !appState.artOverlay;
+      document.getElementById("artOverlayState").textContent = appState.artOverlay ? "ON" : "OFF";
+      const dot = document.getElementById("artOverlayDot");
+      dot.style.background = appState.artOverlay ? "#00A8E8" : "#64748B";
+      dot.style.boxShadow = appState.artOverlay ? "0 0 8px #00A8E8" : "none";
+      renderDualPeriodBarChart();
+    });
+
+    document.getElementById("legendSubwayToggle").addEventListener("click", () => {
+      if (!appState.showBus && appState.showSubway) return;
+      appState.showSubway = !appState.showSubway;
+      document.getElementById("legendSubwayToggle").classList.toggle("is-dimmed", !appState.showSubway);
+      renderVinylSculpture();
+      renderDualPeriodBarChart();
+    });
+
+    document.getElementById("legendBusToggle").addEventListener("click", () => {
+      if (!appState.showSubway && appState.showBus) return;
+      appState.showBus = !appState.showBus;
+      document.getElementById("legendBusToggle").classList.toggle("is-dimmed", !appState.showBus);
+      renderVinylSculpture();
+      renderDualPeriodBarChart();
+    });
+
+    document.getElementById("donutToggleBtn").addEventListener("click", () => {
+      appState.donutMode = !appState.donutMode;
+      document.getElementById("donutStyleText").textContent = appState.donutMode ? "Donut Chart" : "Pie Chart";
+      renderSharePieChart();
+    });
+
+    document.getElementById("reset2024ShareBtn").addEventListener("click", () => {
+      stopTour();
+      selectYear(10, true);
+    });
+
+    // =========================================================================
+    // 9. JSON API MODAL, COPY & DOWNLOAD CONTROLS
+    // =========================================================================
+    const jsonApiObject = {
+      title: "COVID-19 Effects on NYC and MTA Ridership",
+      subtitle: "An Analytical Comparison of MTA Transit Ridership between Pre-Pandemic and Pandemic (2014 - 2024)",
+      highlights: {
+        busErosion2014To2019Pct: -14.5,
+        busErosionLossPassengers: -115044323,
+        recordSubwayShare2024Pct: 74.4,
+        recordBusShare2024Pct: 25.6
+      },
+      ridershipByYear: ridershipData.map(({ year, period, subway, bus, total, subwayShare, busShare, pctOf2019 }) => ({
+        year,
+        period,
+        subway_riders: subway,
+        bus_riders: bus,
+        total_riders: total,
+        subway_share_pct: subwayShare,
+        bus_share_pct: busShare,
+        pct_of_2019_total: pctOf2019
+      }))
+    };
+
+    const jsonPrettyText = JSON.stringify(jsonApiObject, null, 2);
+    document.getElementById("jsonModalContent").textContent = jsonPrettyText;
+
+    const modalEl = document.getElementById("jsonApiModal");
+    function openJsonModal() {
+      modalEl.classList.add("is-open");
+    }
+    function closeJsonModal() {
+      modalEl.classList.remove("is-open");
+    }
+
+    function copyJsonToClipboard(btnElement) {
+      const original = btnElement.textContent;
+      const helper = document.createElement("textarea");
+      helper.value = jsonPrettyText;
+      document.body.appendChild(helper);
+      helper.select();
+      try {
+        document.execCommand("copy");
+        btnElement.textContent = "Copied ✓";
+      } catch (err) {
+        btnElement.textContent = "Copy Ready";
+      }
+      document.body.removeChild(helper);
+      setTimeout(() => {
+        btnElement.textContent = original;
+      }, 1800);
+    }
+
+    function downloadJsonFile() {
+      const blob = new Blob([jsonPrettyText], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "nyc-mta-ridership-2014-2024.json";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("openJsonModalBtn").addEventListener("click", openJsonModal);
+    document.getElementById("footerOpenModalBtn").addEventListener("click", openJsonModal);
+    document.getElementById("closeJsonModalBtn").addEventListener("click", closeJsonModal);
+    modalEl.addEventListener("click", (e) => {
+      if (e.target === modalEl) closeJsonModal();
+    });
+
+    document.getElementById("footerCopyJsonBtn").addEventListener("click", function () {
+      copyJsonToClipboard(this);
+    });
+    document.getElementById("modalCopyBtn").addEventListener("click", function () {
+      copyJsonToClipboard(this);
+    });
+    document.getElementById("footerDownloadJsonBtn").addEventListener("click", downloadJsonFile);
+    document.getElementById("modalDownloadBtn").addEventListener("click", downloadJsonFile);
+
+    // =========================================================================
+    // 10. IMMEDIATE & SYNCHRONOUS BOOT
+    // =========================================================================
+    function initExhibition() {
+      soundEngine.updateUI();
+      syncAllUI();
+      requestAnimationFrame(stepOrbitingPulses);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initExhibition);
+    } else {
+      initExhibition();
+    }
+
+    setTimeout(() => {
+      renderVinylSculpture();
+      renderDualPeriodBarChart();
+      renderSharePieChart();
+    }, 120);
+
+    window.addEventListener("resize", () => {
+      renderVinylSculpture();
+      renderDualPeriodBarChart();
+      renderSharePieChart();
+    });
+  </script>
+</body>
+</html>
